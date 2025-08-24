@@ -13,6 +13,6 @@ This wiki contains the documentation for FRC team 2283's 2025-2026 preseason bot
 * [Balena Etcher](https://etcher.balena.io) (Firmware Flashing for RoboRIO 2 and older limelights)
 * [Matric](https://matricapp.com) (Operator controll dasboard on android tablet)
 * [WLED](https://kno.wled.ge) (Custom LED driver)
-## Controls
+## Robot Controls
 ### Driver
 ### Operator
