@@ -2,7 +2,7 @@
 Our swerve is based on the CTRE PHOENIX 6 PATHPLANNER swerve template found here: [https://github.com/CrossTheRoadElec/Phoenix6-Examples/tree/main/java/SwerveWithPathPlanner Swerve With Pathplanner]
 = Swerve Generation =
 = Data Visualization =
-== Displaying the Field2d on Our Dashboard ==
+== Robot Code ==
 
 To help our drive team and programmers, our team decided to visualize the robot's position and path on the dashboard. To do this, we used the `Field2d` class. This was a great decision because it allows us to draw the robot's pose and trajectory on a virtual field, giving us a real-time view of what the robot is doing.
 
@@ -78,7 +78,14 @@ These callbacks let us see:
 * The '''target pose''' that our robot is trying to reach.
 * The '''active path''' that our robot is currently following.
 
-By following these steps, our team was able to set up a fully functional `Field2d` display on our dashboard. It has been incredibly valuable for understanding our robot's position and movement on the field.
+
+== Elastic dashboard ==
+Importing our widget is very simple. Once connected to our robot or robot code simulation we can find our widget under as shown.
+https://github.com/user-attachments/assets/36447dc8-5a5c-417a-bede-3a2876c21e19
 = Tuning =
+
+
+
+
 = Pathfinding =
 
