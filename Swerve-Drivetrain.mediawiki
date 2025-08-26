@@ -81,7 +81,7 @@ These callbacks let us see:
 
 == Elastic dashboard ==
 Importing our widget is very simple. Once connected to our robot or robot code simulation we can find our widget under as shown.
-[https://github.com/user-attachments/assets/9fdcf505-ad30-471f-8b11-3e053731090b Clip 1]
+{{#ev:youtube|https://youtu.be/x4GORduPNmI}}
 
 Elastic also allows us to change our bot dimensions and colors for paths and bot. [https://github.com/user-attachments/assets/5c2b9504-c353-4103-ba97-4a7acd4bddc4 Clip 2]
 
