@@ -81,8 +81,10 @@ These callbacks let us see:
 
 == Elastic dashboard ==
 Importing our widget is very simple. Once connected to our robot or robot code simulation we can find our widget under as shown.
-https://github.com/user-attachments/assets/36447dc8-5a5c-417a-bede-3a2876c21e19
+[https://github.com/user-attachments/assets/36447dc8-5a5c-417a-bede-3a2876c21e19 Importing]
+[[https://github.com/user-attachments/assets/4e61a98a-42fa-4c6d-b0a7-b05513836e4a | thumb]]
 = Tuning =
+
 
 
 
