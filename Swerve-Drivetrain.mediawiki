@@ -90,3 +90,107 @@ This is how our setup looks while simulating a simple auto routine. [https://you
 = Tuning =
 = Pathfinding =
 
+The robot code has been updated to allow for automated pathfinding to three distinct positions (left, center, and right) on each of the six faces of the reef. This is accomplished through logic in the CommandSwerveDrivetrain subsystem and controller bindings in the RobotContainer.
+
+== CommandSwerveDrivetrain Subsystem ==
+
+The CommandSwerveDrivetrain subsystem now contains the core logic for determining the target reef face and the specific coordinates for alignment.
+
+=== Automatic Reef Face Prediction ===
+
+To predict the driver's intended reef face, the autoSelectPoseKey() method was added. This function continuously checks the robot's current heading. It compares this heading to the predefined angle of each of the six reef faces. When the robot is facing a particular face (within a 30-degree tolerance), the method updates a selectedPoseKey variable with a value from "1" to "6". This key is then sent to the SmartDashboard.
+
+<source lang="java">
+private void autoSelectPoseKey(){
+double heading = getState().Pose.getRotation().getDegrees();
+double face1 = 180;
+double face2 = -120;
+double face3 = -60;
+double face4 = 0;
+double face5 = 60;
+double face6 = 120;
+
+    if (heading <= face1 +30 && heading >= face1 -30){
+        setPoseKey("1");
+    }
+    else if (heading <= face2 +30 && heading >= face2 -30){
+        setPoseKey("2");
+    }
+    else if (heading <= face3 +30 && heading >= face3 -30){
+        setPoseKey("3");
+    }
+    else if (heading <= face4 +30 && heading >= face4 -30){
+        setPoseKey("4");
+    }
+    else if (heading <= face5 +30 && heading >= face5 -30){
+        setPoseKey("5");
+    }
+    else if (heading <= face6 +30 && heading >= face6 -30){
+        setPoseKey("6");
+    }
+}
+
+</source>
+
+=== Position Mapping ===
+
+The buildPoseMap() method initializes a Map that stores the specific coordinates for the three alignment positions on each reef face. Each face, identified by keys "1" through "6", is associated with a list of three Pose2d objects, which define the precise X and Y coordinates and rotational heading for the left, center, and right positions.
+
+<source lang="java">
+private Map<String, List<Pose2d>> buildPoseMap(){
+Map<String, List<Pose2d>> map = new HashMap<>();
+Rotation2d one = Rotation2d.fromDegrees(180);
+Rotation2d six = Rotation2d.fromDegrees(120);
+
+map.put("1", List.of(
+    new Pose2d(14.386521979123565,3.8652093619149492,one),
+    new Pose2d(14.37308854121592, 4.022884768621724,one),
+    new Pose2d(14.369115437656363, 4.1617740410172575,one)
+));
+// ... entries for "2" through "5"
+map.put("6", List.of(
+    new Pose2d(13.557424187425514, 2.773494019391029,six),
+    new Pose2d(13.687912422277794, 2.8704204132661006,six),
+    new Pose2d(13.864246378035794, 2.949463964566611,six)
+));
+
+return map;
+}
+
+</source>
+
+A new method, PathfindToReef, was created to utilize this map. It accepts an alignment index (0 for left, 1 for center, 2 for right) and generates a pathfinding command to the corresponding Pose2d for the currently selected reef face.
+
+<source lang="java">
+public Command PathfindToReef(
+int alignmentIndex,
+PathConstraints constraints,
+double goalEndVelocity
+) {
+Command pathfindingCommand = AutoBuilder.pathfindToPose(
+poseMap.get(selectedPoseKey).get(alignmentIndex),
+constraints,
+goalEndVelocity
+);
+pathfindingCommand.addRequirements(this);
+return pathfindingCommand;
+}
+</source>
+
+== RobotContainer Bindings ==
+
+In the RobotContainer class, the driver's controller buttons have been configured in the configureBindings method to trigger the new pathfinding commands.
+
+The '''Left Bumper''' is mapped to the left alignment position (index 0) of the current face.
+
+The '''Y Button''' is mapped to the center alignment position (index 1).
+
+The '''Right Bumper''' is mapped to the right alignment position (index 2).
+
+When a button is pressed, it calls the PathfindToReef command with the corresponding index, causing the robot to navigate to the selected position on the reef face it is currently oriented towards.
+
+<source lang="java">
+driver.leftBumper().onTrue(new ProxyCommand(()-> drivetrain.PathfindToReef(0, constraints, 0.0)));
+driver.y().onTrue(new ProxyCommand(()-> drivetrain.PathfindToReef(1, constraints, 0.0)));
+driver.rightBumper().onTrue(new ProxyCommand(()-> drivetrain.PathfindToReef(2, constraints, 0.0)));
+</source>
